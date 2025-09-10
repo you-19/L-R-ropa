@@ -1,50 +1,306 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" type="text/css" href="estilos.css">
-    <link rel="icon" type="image/png" href="./Recursos/corazon.png">
-    <title>Ej1_Maquetacion</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>L&R</title>
+  <link rel="icon" type="image/png" href="./Recursos/logo.proyecto..png">
+  <link rel="stylesheet" href="estilos.css">
+
 </head>
 <body>
-    <header> 
-        <h1>Mi Sitio Web</h1>
-        <p>Encabezado de mi sitio web</p>
+  <div class="app" id="app">
+
+    <!-- Overlay used when side-nav open -->
+    <div id="overlay" class="overlay" tabindex="-1" aria-hidden="true"></div>
+
+    <!-- Side Navigation (offcanvas) -->
+    <nav id="sideNav" class="side-nav" aria-hidden="true" aria-label="Menú principal">
+      <div class="brand" style="align-items:center;">
+        <div style="width:44px;height:44px;border-radius:8px;overflow:hidden">
+          <img src="./Recursos/logo.proyecto..png" alt="Logo proyecto" style="width:100%;height:100%;object-fit:cover" loading="lazy">
+        </div>
+        <div>
+          <strong style="display:block">Aplicaciones</strong>
+          <span class="muted" style="display:block">Catálogo & contacto</span>
+        </div>
+      </div>
+
+      <!-- Nav items with accessible <details> for dropdowns -->
+      <div class="nav-section">
+        <a href="#" class="nav-link" id="nav-inicio">Inicio</a>
+
+        <details>
+          <summary style="cursor:pointer;padding:10px 8px;border-radius:8px">Prendas ▾</summary>
+          <div class="sublist">
+            <a href="#" class="nav-link">Remera</a>
+            <a href="#" class="nav-link">Pantalón</a>
+            <a href="#" class="nav-link">Gorra</a>
+            <a href="#" class="nav-link">Conjuntos</a>
+          </div>
+        </details>
+
+        <details>
+          <summary style="cursor:pointer;padding:10px 8px;border-radius:8px">Cantidad ▾</summary>
+          <div class="sublist">
+            <a href="#" class="nav-link">1</a>
+            <a href="#" class="nav-link">2</a>
+            <a href="#" class="nav-link">3</a>
+            <a href="#" class="nav-link">Más</a>
+          </div>
+        </details>
+
+        <details>
+          <summary style="cursor:pointer;padding:10px 8px;border-radius:8px">Contacto ▾</summary>
+          <div class="sublist">
+            <a href="#" class="nav-link">Email</a>
+            <a href="#" class="nav-link">WhatsApp</a>
+          </div>
+        </details>
+      </div>
+
+      <div style="margin-top:auto">
+        <a href="#" class="btn" id="closeNav">Cerrar menú</a>
+      </div>
+    </nav>
+
+    <!-- HEADER -->
+    <header class="site-header" role="banner">
+      <div class="brand" aria-hidden="false">
+        <img src="./Recursos/logo.proyecto..png" alt="Logo" loading="lazy">
+        <div>
+          <h1>Bienvenidos!</h1>
+          <p>Crea tu propio estilo.</p>
+        </div>
+      </div>
+
+      <!-- Controls (right) -->
+      <div class="controls" role="navigation" aria-label="Controles de navegación">
+        <button id="openNav" class="btn" aria-expanded="false" aria-controls="sideNav" aria-label="Abrir menú">
+          <span class="hamburger" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          Menú
+        </button>
+        <button id="cartBtn" class="btn" aria-label="Ver carrito" style="position:relative;margin-left:12px;">
+          🛒 <span id="cartCount" style="background:#e53935;color:#fff;border-radius:50%;padding:2px 7px;font-size:0.9em;position:absolute;top:-8px;right:-8px;min-width:22px;text-align:center;">0</span>
+        </button>
+      </div>
     </header>
-<nav class="menu">
-    <h2>Zona de Menu</h2>
-    <ul>
-        <li><a href="https://www.google.com/">Inicio</a></li>
-        <li> 
-           <a href="#">Empleados</a>
-           <ul>  
-              <li><a href="#">Zona A</a></li>
-              <li><a href="#">Zona B</a></li> 
-              <li><a href="#">Zona C</a></li>
-              <li><a href="#">Zona D</a></li>
-           </ul>
-        </li>
-        <li><a href="#">FAQ</a></li>
-        <li> 
-           <a href="#">Contacto</a>
-           <ul>
-             <li><a href="#">Email</a></li>
-             <li><a href="#">Mapa</a></li>
-           </ul>
-        </li>
-    </ul>
-</nav>
-<section>
-    <h2 id="subtitulo"> Seccion</h2>
-    <article>
-    <h2>Titulo Articulo</h2>
-    <p>Contenido del Articulo</p>
-    </article>
-</section> 
-<aside>
-   <h3>Zona Lateral</h3>
-</aside>
-<footer>Pie Pagina</footer>
+
+    <!-- LAYOUT -->
+    <div class="layout" role="main">
+
+      <!-- MAIN CONTENT -->
+      <main class="content" id="mainContent" tabindex="-1">
+         <div id="cartModal" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(5, 5, 5, 0.4);z-index:1000;align-items:center;justify-content:center;">
+          <div style="background:#e9eef6;padding:24px 18px 18px 18px;border-radius:12px;min-width:320px;max-width:90vw;box-shadow:0 4px 24px rgba(233, 58, 58, 0.81);position:relative;color:#111;">
+            <button id="closeCart" style="position:absolute;top:8px;right:8px;background:rgba(5, 5, 5, 0.4);border:none;font-size:1.3em;cursor:pointer;">✖</button>
+            <h3 style="margin-top:0">🛒 Carrito de compras</h3>
+            <ul id="cartList" style="list-style:none;padding:0;margin:0 0 12px 0;"></ul>
+            <div id="cartTotal" style="font-weight:bold;margin-bottom:10px;">Total: $0</div>
+            <button class="btn" id="finalizarCompra">Finalizar compra</button>
+          </div>
+        </div>
+        <div class="hero">
+          <div class="logo-hero">
+            <img src="./Recursos/logo.proyecto..png" alt="Logo grande" loading="lazy">
+          </div>
+          <div class="meta">
+            <h2>Catálogo de prendas</h2>
+            <p class="muted">Elegí tu prenda y personalizala a tu gusto.</p>
+            <div class="row" style="margin-top:8px">
+              <span class="badge">Envíos a todo el país</span>
+              <span class="badge">Pagos manuales disponibles</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Catalog grid (conservé tus artículos) -->
+        <section class="catalog" aria-label="Productos disponibles">
+          <!-- REMERA -->
+          <article class="card" id="item-remera">
+            <img src="./Recursos/remera.negra.png" alt="Remera negra" loading="lazy">
+            <h3>Remera</h3>
+            <p>Son remeras lisas personalizadas a su gusto. El color puede variar.</p>
+            <div class="row" style="margin-top:auto">
+              <button class="btn" onclick="openLightbox('./Recursos/remera.negra.png')">Ver</button>
+              <button class="btn" onclick="addToCart('Remera')">Pedir</button>
+            </div>
+          </article>
+
+          <article class="card" id="item-remera-blanca">
+            <img src="./Recursos/remera.blanca.png" alt="Remera blanca" loading="lazy">
+            <h3>Remera - Blanca</h3>
+            <p>Remera blanca. Ideal para estampar y personalizar.</p>
+            <div class="row" style="margin-top:auto">
+              <button class="btn" onclick="openLightbox('./Recursos/remera.blanca.png')">Ver</button>
+              <button class="btn" onclick="addToCart('Remera Blanca')">Pedir</button>
+            </div>
+          </article>
+
+          <!-- PANTALÓN -->
+          <article class="card" id="item-pantalon">
+            <img src="./Recursos/pantalon.png" alt="Pantalón" loading="lazy">
+            <h3>Pantalones</h3>
+            <p>Son de algodón liso color variable, personalizado a su gusto.</p>
+            <div class="row" style="margin-top:auto">
+              <button class="btn" onclick="openLightbox('./Recursos/pantalon.png')">Ver</button>
+              <button class="btn" onclick="addToCart('Pantalón')">Pedir</button>
+            </div>
+          </article>
+
+          <!-- CONJUNTOS -->
+          <article class="card" id="item-conjuntos">
+            <img src="./Recursos/conjuntos.png" alt="Conjuntos" loading="lazy">
+            <h3>Conjuntos</h3>
+            <p>Son dos prendas de distinto color personalizadas a su gusto</p>
+            <div class="row" style="margin-top:auto">
+              <button class="btn" onclick="openLightbox('./Recursos/conjuntos.png')">Ver</button>
+              <button class="btn" onclick="addToCart('Conjunto')">Pedir</button>
+            </div>
+          </article>
+        </section>
+
+        
+
+      </main>
+
+      <!-- ASIDE (form + extras) -->
+      <aside class="side" aria-labelledby="contactoTitle">
+        <h3 id="contactoTitle">Contanos cómo te fue</h3>
+        <p class="muted">Tu opinión nos ayuda a mejorar. También podés dejar detalles de tu pedido.</p>
+
+        <form class="form-usuario" id="contactForm" novalidate>
+          <label for="nombre">Nombre</label>
+          <input id="nombre" name="nombre" type="text" required placeholder="Tu nombre">
+
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required placeholder="tu@email.com">
+
+          <label for="comentario">Comentario</label>
+          <textarea id="comentario" name="comentario" rows="3" placeholder="Deja tu comentario"></textarea>
+
+          <button type="submit">Enviar</button>
+          <div id="formFeedback" aria-live="polite" style="font-size:0.9rem;color:var(--muted)"></div>
+        </form>
+
+        <hr style="border:none;border-top:1px solid rgba(255,255,255,0.03);margin:12px 0">
+
+        <div>
+          <h4 style="margin:0 0 8px 0">Métodos de pago</h4>
+          <p class="muted">Pago manual — CBU: <strong>CBU</strong></p>
+        </div>
+      </aside>
+
+    </div> <!-- /layout -->
+
+    <footer class="site-footer" role="contentinfo">
+      &copy; Aplicaciones de Nuevas Tecnologías 7B — IPET N° 379
+    </footer>
+  </div>
+
+  <!-- ====================
+       JavaScript (modular y comentado)
+       ==================== -->
+  <script>
+    (function(){
+      /* -----------------------
+         Elementos clave
+         ----------------------- */
+      const openBtn = document.getElementById('openNav');
+      const closeBtn = document.getElementById('closeNav');
+      const sideNav = document.getElementById('sideNav');
+      const overlay = document.getElementById('overlay');
+      const app = document.getElementById('app');
+
+      /* -----------------------
+         Abrir / cerrar menú lateral
+         - Mantener aria-expanded y aria-hidden
+         - Soportar ESC para cerrar
+         ----------------------- */
+      function openNav(){
+        sideNav.classList.add('open');
+        overlay.classList.add('show');
+        openBtn.setAttribute('aria-expanded','true');
+        sideNav.setAttribute('aria-hidden','false');
+        overlay.setAttribute('aria-hidden','false');
+        // Trapping focus no implementado completo, pero damos foco al nav
+        sideNav.focus && sideNav.focus();
+      }
+      function closeNav(){
+        sideNav.classList.remove('open');
+        overlay.classList.remove('show');
+        openBtn.setAttribute('aria-expanded','false');
+        sideNav.setAttribute('aria-hidden','true');
+        overlay.setAttribute('aria-hidden','true');
+        openBtn.focus();
+      }
+
+      openBtn.addEventListener('click', openNav);
+      closeBtn && closeBtn.addEventListener('click', closeNav);
+      overlay.addEventListener('click', closeNav);
+      document.addEventListener('keydown', (e) => {
+        if(e.key === 'Escape') closeNav();
+      });
+
+      /* -----------------------
+         Formulario: validación mínima
+         ----------------------- */
+      const form = document.getElementById('contactForm');
+      const feedback = document.getElementById('formFeedback');
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        feedback.textContent = '';
+        const nombre = form.nombre.value.trim();
+        const email = form.email.value.trim();
+        if(!nombre || !email){
+          feedback.textContent = 'Por favor completá nombre y email.';
+          return;
+        }
+        // Simular envío (acá podés integrar Google Sheets / API)
+        feedback.textContent = 'Gracias! Tu comentario se envió correctamente.';
+        form.reset();
+        setTimeout(()=> feedback.textContent = '', 4000);
+      });
+
+      /* -----------------------
+         Funciones auxiliares: lightbox / carrito (simples)
+         ----------------------- */
+      window.openLightbox = function(src){
+        // simple: abrir imagen en nueva pestaña. Podés reemplazar por modal.
+        window.open(src, '_blank');
+      };
+      window.addToCart = function(item){
+        // simple notificación
+        alert('Pedido agregado: ' + item + '\nContactanos para finalizar la compra.');
+      };
+
+      /* -----------------------
+         Mejora: cerrar detalles abiertos al cambiar viewport
+         ----------------------- */
+      function closeDetailsOnDesktop(){
+        const details = sideNav.querySelectorAll('details');
+        if(window.innerWidth > 900){
+          details.forEach(d => d.removeAttribute('open'));
+        }
+      }
+      window.addEventListener('resize', closeDetailsOnDesktop);
+      // inicial
+      closeDetailsOnDesktop();
+
+      /* -----------------------
+         Accesibilidad extra:
+         - Permitir foco en sideNav
+         ----------------------- */
+      sideNav.setAttribute('tabindex','-1');
+      overlay.setAttribute('tabindex','-1');
+
+      /* -----------------------
+         Prevent keyboard traps while side nav closed
+         ----------------------- */
+      // (para implementaciones más serias usar focus-trap library)
+    })();
+  </script>
 </body>
 </html>
